@@ -52,23 +52,11 @@ customer_support_sla_zoho_api/
 * [`uv`](https://astral.sh) package manager
 * A Zoho Desk organization integrated with Zoho CRM and a Zoho API Console **Self Client** (`Desk.tickets.READ`, `Desk.basic.READ` scopes)
 
-### 1. Clone & Sync Dependencies
+### Clone & Sync Dependencies
 ```bash
 git clone <your-repository-url>
 cd customer_support_sla_zoho_api
 uv sync
-```
-
-### 2. Configure Environment Variables
-Copy `.env.example` to `.env` and populate your Zoho Desk credentials:
-```bash
-cp .env.example .env
-```
-
-```env
-ZOHO_DESK_ORG_ID=your_org_id
-ZOHO_DESK_API_BASE=https://desk.zoho.com
-ZOHO_DESK_ACCESS_TOKEN=your_oauth_access_token
 ```
 
 ---
