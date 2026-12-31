@@ -1,6 +1,6 @@
 # Customer Support SLA & Contract Tier Routing (Zoho CRM + Zoho Desk)
 
-An automated customer support routing and SLA reporting solution built with **Zoho CRM**, **Zoho Desk (Deluge)**, and **Python**. When a support ticket is created in Zoho Desk, a custom Deluge workflow queries Zoho CRM in real time to verify the customer's contract tier and status, automatically routes the ticket to the appropriate technical support team, and provides a layered Python CLI tool to generate technician resolution and SLA breach metrics.
+An automated customer support routing and SLA reporting solution built with **Zoho CRM**, **Zoho Desk (Deluge)**, and **Python (`pandas`)**. When a support ticket is created in Zoho Desk, a custom Deluge workflow queries Zoho CRM in real time to verify the customer's contract tier and status, automatically routes the ticket to the appropriate technical support team, and provides a layered, interface-driven Python CLI tool to generate technician resolution and SLA breach metrics.
 
 ---
 
@@ -27,19 +27,26 @@ An automated customer support routing and SLA reporting solution built with **Zo
 customer_support_sla_zoho_api/
 ├── src/
 │   ├── config/
-│   │   └── desk_config.py               # Environment configuration loader
+│   │   └── desk_config.py                     # Environment configuration loader
 │   ├── repositories/
-│   │   └── zoho_desk_repository.py      # Zoho Desk REST API client (pagination & agent lookup)
+│   │   └── sla_ticket_repository.py           # Zoho Desk REST API client (pagination & agent lookup)
 │   ├── services/
-│   │   └── resolution_report_service.py # Business logic (resolution hours & SLA breach calculation)
+│   │   ├── ticket_filter_service.py           # Abstract interface for ticket filtering
+│   │   ├── ticket_filter_service_impl.py      # Filters valid closed tickets
+│   │   ├── resolution_metrics_service.py      # Abstract interface for metrics aggregation
+│   │   ├── resolution_metrics_service_impl.py # Calculates averages & SLA breaches with pandas
+│   │   ├── csv_export_service.py              # Abstract interface for report export
+│   │   └── csv_export_service_impl.py         # Exports summary DataFrame to CSV
 │   └── controllers/
-│       └── report_controller.py         # Orchestrates data fetch, metric aggregation & CSV export
+│       └── sla_report_controller.py           # Orchestrates data fetch, metric aggregation & CSV export
 ├── test/
 │   └── services/
-│       └── test_sla_report_serivce.py   # Pytest unit tests for metric calculations
-├── main.py                              # CLI entry point
-├── pyproject.toml                       # Project metadata & dependencies (uv)
-├── .env.example                         # Environment variable template
+│       ├── test_ticket_filter_service_impl.py
+│       ├── test_resolution_metrics_service_impl.py
+│       └── test_csv_export_service_impl.py
+├── main.py                                    # CLI entry point
+├── pyproject.toml                             # Project metadata & dependencies (uv)
+├── .env.example                               # Environment variable template
 └── README.md
 ```
 

@@ -1,28 +1,28 @@
-import csv
+from src.repositories.sla_ticket_repository import ZohoDeskRepository
+from src.services.ticket_filter_service import TicketFilterService
+from src.services.resolution_metrics_service import ResolutionMetricsService
+from src.services.csv_export_service import CsvExportService
+
 
 class ReportController:
-    def __init__(self, repository, service):
+    def __init__(
+            self,
+            repository: ZohoDeskRepository,
+            filter_service: TicketFilterService,
+            metrics_service: ResolutionMetricsService,
+            export_service: CsvExportService,
+    ):
         self.repository = repository
-        self.service = service
+        self.filter_service = filter_service
+        self.metrics_service = metrics_service
+        self.export_service = export_service
 
-    def create_csv_report(self, output_filename):
-        tickets = self.repository.get_closed_tickets()
+    def run(self, output_filename: str):
+        raw_tickets = self.repository.get_closed_tickets()
         agents_lookup = self.repository.get_agents_lookup()
 
-        report_rows = self.service.calculate_technician_metrics(tickets, agents_lookup)
+        closed_tickets = self.filter_service.filter_closed_tickets(raw_tickets)
+        summary_df = self.metrics_service.calculate_summary(closed_tickets, agents_lookup)
+        saved_path = self.export_service.export_summary(summary_df, output_filename)
 
-        columns = [
-            "technician_id",
-            "technician_name",
-            "tickets_closed",
-            "avg_resolution_hours",
-            "sla_breaches",
-        ]
-
-        with open(output_filename, mode="w", newline="", encoding="utf-8") as csv_file:
-            writer = csv.DictWriter(csv_file, fieldnames=columns)
-            writer.writeheader()
-            for row in report_rows:
-                writer.writerow(row)
-
-        return report_rows
+        return summary_df, saved_path
