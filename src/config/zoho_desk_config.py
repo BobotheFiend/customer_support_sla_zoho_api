@@ -4,7 +4,7 @@ def load_config():
     org_id = os.getenv("ZOHO_DESK_ORG_ID", "").strip()
     access_token = os.getenv("ZOHO_DESK_ACCESS_TOKEN", "").strip()
 
-    default_url = "https://" + "desk." + "zoho.com"
+    default_url = "https://desk.zoho.com"
     api_base = os.getenv("ZOHO_DESK_API_BASE", default_url).rstrip("/")
 
     if not org_id or not access_token:

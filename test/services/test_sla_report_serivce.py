@@ -3,8 +3,8 @@ from src.services.sla_report_service import ResolutionReportService
 def test_calculates_average_hours_and_breaches():
     service = ResolutionReportService()
 
-    fake_agents = {"1001": "Nnamdi Aniakor"}
-    fake_tickets = [
+    agents = {"1001": "Nnamdi Aniakor"}
+    tickets = [
         {
             "assigneeId": "1001",
             "createdTime": "2026-12-30T10:00:00.000Z",
@@ -21,7 +21,7 @@ def test_calculates_average_hours_and_breaches():
         },
     ]
 
-    result = service.calculate_technician_metrics(fake_tickets, fake_agents)
+    result = service.calculate_technician_metrics(tickets, agents)
 
     assert len(result) == 1
     assert result[0]["technician_name"] == "Nnamdi Aniakor"
