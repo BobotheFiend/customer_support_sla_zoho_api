@@ -67,7 +67,7 @@ cp .env.example .env
 
 ```env
 ZOHO_DESK_ORG_ID=your_org_id
-ZOHO_DESK_API_BASE=https://zoho.com
+ZOHO_DESK_API_BASE=https://desk.zoho.com
 ZOHO_DESK_ACCESS_TOKEN=your_oauth_access_token
 ```
 
@@ -96,7 +96,3 @@ This generates `resolution_by_technician.csv` in the project root with the follo
 | `sla_breaches` | Count of closed tickets marked overdue or closed past `dueDate` |
 
 ---
-
-## Security Notes
-* Never commit `.env` or live OAuth tokens (`access_token`, `refresh_token`, `client_secret`) to version control.
-* Use `.env.example` for sharing configuration templates across team members.
